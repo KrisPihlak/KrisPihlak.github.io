@@ -11,11 +11,13 @@ export const projects: Project[] = [
     name: 'Motionlight',
     category: 'Embedded systems · Personal project',
     description: [
-      'A motion-controlled smart LED controller built around an ESP32, with C++ firmware and a Vue 3 web app. The project brings together the electronics, embedded software, and browser interface needed to control the lighting.',
-      'The work spans breadboard prototyping, electrical schematics, PCB soldering, and 3D modelling and printing of the physical parts. Developing the hardware alongside the firmware and web app makes this a project that extends from a circuit on the workbench to a physical device with its own interface.',
+      'A motion-controlled LED controller built around an ESP32, with automatic switch-off, manual control, and eight lighting effects. A responsive dashboard provides colour, brightness, speed, and intensity controls with animated effect previews, while an OLED display shows the device’s status.',
+      'The C++ firmware and Vue 3/TypeScript dashboard remain separate components, with the ESP32 running the controller and serving the dashboard from LittleFS storage. The browser interface communicates with the firmware through a local HTTP API, without a separate server or cloud service. The work also spans breadboard prototyping, electrical schematics, PCB soldering, and 3D modelling and printing of the physical parts.',
     ],
-    technologies: ['ESP32', 'C++', 'Vue 3', 'Electronics', '3D printing'],
-    links: [],
+    technologies: ['ESP32', 'C++', 'Vue 3', 'TypeScript', 'LittleFS', 'Electronics', '3D printing'],
+    links: [
+      { label: 'Source', url: 'https://github.com/KrisPihlak/motionlight' },
+    ],
   },
   {
     name: 'Artinvest',

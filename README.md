@@ -4,7 +4,7 @@ Vue 3, TypeScript, and Vite, published to GitHub Pages whenever `main` is pushed
 
 ## Portfolio content
 
-The homepage presents a general personal portfolio: embedded development, web applications, Python tools, and automated testing. Project entries are maintained in `src/data/projects.ts`. Public descriptions are based on the linked project repositories. Motionlight is a working name for the ESP32 motion-controlled LED controller with C++ firmware and a Vue 3 web app; no public repository is linked yet.
+The homepage presents a general personal portfolio: embedded development, web applications, Python tools, and automated testing. Project entries are maintained in `src/data/projects.ts`. Public descriptions are based on the linked project repositories. Motionlight is an ESP32 motion-controlled LED controller with separate C++ firmware and a Vue 3/TypeScript dashboard. The ESP32 serves the dashboard from LittleFS and exposes its local HTTP API; the entry links to the public source repository.
 
 Keep employer-specific work, role titles, dates, and achievements out of the public copy until their publication details have been confirmed. Each project has a short description split into paragraphs covering its purpose and the implementation work. Snowbonanza appears alongside the other projects with the same text-only presentation, and links to the existing game collection. The homepage does not load the game artwork or game-specific stylesheet.
 
