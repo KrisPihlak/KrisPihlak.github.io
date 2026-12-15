@@ -1,31 +1,35 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
-import { sendInquiry, type InquiryResult } from '../services/contact'
+import { computed, onMounted, reactive, ref } from "vue";
+import { sendInquiry, type InquiryResult } from "../services/contact";
 
-const form = reactive({ name: '', email: '', message: '', website: '' })
-const busy = ref(false)
-const result = ref<InquiryResult | null>(null)
+const form = reactive({ name: "", email: "", message: "", website: "" });
+const busy = ref(false);
+const ready = ref(false);
+onMounted(() => {
+  ready.value = true;
+});
+const result = ref<InquiryResult | null>(null);
 const errors = {
   invalid:
-    'Please check your name, email, and message. Messages can be up to 3,000 characters.',
-  limited: 'Too many messages have been sent recently. Please try again later.',
+    "Please check your name, email, and message. Messages can be up to 3,000 characters.",
+  limited: "Too many messages have been sent recently. Please try again later.",
   unavailable:
-    'Your message could not be sent. Your draft is still here — please try again shortly.',
-}
+    "Your message could not be sent. Your draft is still here — please try again shortly.",
+};
 const errorMessage = computed(() =>
-  result.value && result.value !== 'sent' ? errors[result.value] : '',
-)
+  result.value && result.value !== "sent" ? errors[result.value] : "",
+);
 
 async function submit() {
-  if (busy.value) return
-  busy.value = true
-  result.value = null
+  if (busy.value) return;
+  busy.value = true;
+  result.value = null;
   try {
-    result.value = await sendInquiry({ ...form })
-    if (result.value === 'sent')
-      Object.assign(form, { name: '', email: '', message: '', website: '' })
+    result.value = await sendInquiry({ ...form });
+    if (result.value === "sent")
+      Object.assign(form, { name: "", email: "", message: "", website: "" });
   } finally {
-    busy.value = false
+    busy.value = false;
   }
 }
 </script>
@@ -48,7 +52,7 @@ async function submit() {
       :aria-busy="busy"
       @submit.prevent="submit"
     >
-      <fieldset :disabled="busy">
+      <fieldset :disabled="!ready || busy">
         <legend class="visually-hidden">Send an inquiry to Kris Pihlak</legend>
         <div class="contact-fields">
           <label for="contact-name"
@@ -107,7 +111,7 @@ async function submit() {
           {{ errorMessage }}
         </p>
         <button class="contact-submit" type="submit">
-          {{ busy ? 'Sending…' : 'Send message' }}
+          {{ busy ? "Sending…" : "Send message" }}
           <span v-if="!busy" aria-hidden="true">↗</span>
         </button>
       </fieldset>

@@ -1,6 +1,10 @@
-import { createApp } from 'vue'
-import './style.css'
-import './slot-projects.css'
-import SlotGames from './components/SlotGames.vue'
+import { createApp, createSSRApp } from "vue";
+import "./style.css";
+import "./slot-projects.css";
+import SlotGames from "./components/SlotGames.vue";
 
-createApp(SlotGames).mount('#app')
+const mount = document.querySelector("#app")!;
+const app = mount.hasChildNodes()
+  ? createSSRApp(SlotGames)
+  : createApp(SlotGames);
+app.mount(mount);

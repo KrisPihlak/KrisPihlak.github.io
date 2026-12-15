@@ -23,6 +23,21 @@ npm run check:build
 
 The portfolio and game collection are separate HTML build entries. Their direct links and browser refresh work on GitHub Pages without an SPA fallback. The collection's game list is in `src/data/games.ts`. Add a friend's game once its final `krismas.dev` subdomain is connected to that game's Vercel deployment. Use that subdomain as `playUrl`; hosting and Supabase remain in the friend's project.
 
+## Search visibility
+
+`npm run build` pre-renders the portfolio and game collection into complete HTML, then Vue hydrates them in the browser. The same components supply both versions. The build manifest maps pre-rendered image URLs to the production assets; `npm run check:build` verifies the published content, metadata, assets, and indexing files. The contact form becomes active after JavaScript loads; visitors without JavaScript can read all content and use the direct email link.
+
+The homepage has a name-focused title and description, a canonical URL, sharing metadata, and `ProfilePage`/`Person` JSON-LD linking the visible GitHub and LinkedIn profiles. Both public pages have their own canonical URLs and are listed in `public/sitemap.xml`. `public/robots.txt` allows crawling and advertises the sitemap. The legacy credit-approval page keeps its `noindex, nofollow` tag and is excluded from the sitemap. Update the sitemap when adding another public page; use real content modification dates if adding `lastmod` fields.
+
+After deploying:
+
+1. Add `krismas.dev` as a Domain property in [Google Search Console](https://search.google.com/search-console/) and complete its DNS TXT verification in Cloudflare. Preserve existing DNS records. Verification tokens are account-specific and are not part of this repository.
+2. Submit `https://krismas.dev/sitemap.xml` under Sitemaps.
+3. Use URL Inspection on `https://krismas.dev/`, run the live test, and request indexing. Monitor the indexing report rather than repeatedly submitting the same URL.
+4. Link this website from the matching GitHub and LinkedIn profiles. Keep LinkedIn's public profile visibility enabled if you want that profile discoverable too.
+
+Search engines choose when to crawl, index, and rank a site. These changes improve access and identify the author; they do not guarantee an immediate listing or a particular position. See [Google's crawling guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
 ## Contact inquiries
 
 The contact form sends JSON to `https://snowbonanza.krismas.dev/api/contact`, reusing the existing Cloudflare Worker's email binding. The frontend remains on GitHub Pages; no new DNS records or third-party mail account are needed. The endpoint accepts requests from `https://krismas.dev` and `https://www.krismas.dev` only, including their CORS preflights. A localhost preview can display the form, but live sending is restricted to the portfolio origins.
