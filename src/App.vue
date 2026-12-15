@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import snowbonanzaImage from './assets/snowbonanza.jpg'
+</script>
+
 <template>
   <main class="app">
     <section class="hero">
@@ -18,35 +22,33 @@
         <p class="eyebrow">Featured work</p>
         <h2>Selected projects</h2>
       </div>
-
-      <div class="project-grid">
-        <article class="card">
-          <span class="tag">Product design</span>
-          <h3>Northstar Dashboard</h3>
+      <article class="card featured-project">
+        <a
+          href="/projektid/slotid/"
+          class="project-art"
+          aria-label="Explore slot games"
+        >
+          <img
+            :src="snowbonanzaImage"
+            alt="A snowy forest under the northern lights"
+            width="1200"
+            height="675"
+          />
+          <span class="art-title" aria-hidden="true">Slot games</span>
+        </a>
+        <div class="project-copy">
+          <span class="tag">Games &amp; engineering</span>
+          <h3>Slot games</h3>
           <p>
-            A performance analytics interface designed to help teams track
-            growth, identify trends, and act on insights with clarity.
+            A collection of playable projects exploring game engines,
+            probability, animation, and persistent online systems. Meet the
+            games and the people behind them.
           </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Web app</span>
-          <h3>Signal Studio</h3>
-          <p>
-            A workflow platform for managing campaigns, automating review
-            cycles, and keeping stakeholders aligned from concept to launch.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="tag">Brand systems</span>
-          <h3>Atlas Identity</h3>
-          <p>
-            A visual and content system built to unify brand expression across
-            web, product, and customer-facing touchpoints.
-          </p>
-        </article>
-      </div>
+          <a href="/projektid/slotid/" class="button primary"
+            >Explore the games <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </article>
     </section>
 
     <section class="section about">
@@ -54,7 +56,6 @@
         <p class="eyebrow">About</p>
         <h2>Design-minded developer</h2>
       </div>
-
       <p>
         I enjoy creating products that feel intuitive, purposeful, and easy to
         trust. My work sits at the intersection of interface design, front-end
@@ -64,10 +65,10 @@
     </section>
 
     <section id="contact" class="section contact">
-      <p class="eyebrow">Let’s build something</p>
-      <h2>Available for freelance and product work.</h2>
-      <a href="mailto:hello@example.com" class="button primary"
-        >hello@example.com</a
+      <p class="eyebrow">Let’s connect</p>
+      <h2>Find my work on GitHub.</h2>
+      <a href="https://github.com/KrisPihlak" class="button primary"
+        >KrisPihlak on GitHub</a
       >
     </section>
   </main>
