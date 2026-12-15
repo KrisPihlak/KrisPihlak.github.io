@@ -2,6 +2,12 @@
 
 Vue 3, TypeScript, and Vite, published to GitHub Pages whenever `main` is pushed.
 
+## Portfolio content
+
+The homepage presents a general personal portfolio: embedded development, web applications, Python tools, and automated testing. Project entries are maintained in `src/data/projects.ts`. Public descriptions are based on the linked project repositories. Motionlight is a working name for the ESP32 motion-controlled LED controller with C++ firmware and a Vue 3 web app; no public repository is linked yet.
+
+Keep employer-specific work, role titles, dates, and achievements out of the public copy until their publication details have been confirmed. Each project has a short description split into paragraphs covering its purpose and the implementation work. Snowbonanza appears alongside the other projects with the same text-only presentation, and links to the existing game collection. The homepage does not load the game artwork or game-specific stylesheet.
+
 ```sh
 npm ci
 npm run dev
@@ -16,6 +22,14 @@ npm run check:build
 - `/api/credits/approve/`: compatibility page for old Snowbonanza approval emails. It preserves the query string and navigates to the game subdomain. It does not submit a form or grant credit.
 
 The portfolio and game collection are separate HTML build entries. Their direct links and browser refresh work on GitHub Pages without an SPA fallback. The collection's game list is in `src/data/games.ts`. Add a friend's game once its final `krismas.dev` subdomain is connected to that game's Vercel deployment. Use that subdomain as `playUrl`; hosting and Supabase remain in the friend's project.
+
+## Contact inquiries
+
+The contact form sends JSON to `https://snowbonanza.krismas.dev/api/contact`, reusing the existing Cloudflare Worker's email binding. The frontend remains on GitHub Pages; no new DNS records or third-party mail account are needed. The endpoint accepts requests from `https://krismas.dev` and `https://www.krismas.dev` only, including their CORS preflights. A localhost preview can display the form, but live sending is restricted to the portfolio origins.
+
+Deploy the Snowbonanza repository's backend changes first, then deploy this portfolio. The Worker configuration includes `CONTACT_EMAIL_FROM=portfolio@krismas.dev`; this uses the already-onboarded sending domain and the existing verified recipient `krispihlak56@gmail.com`. The visitor's validated email becomes the Reply-To address; the sender and recipient cannot be chosen by the visitor.
+
+The form accepts a name (80 characters), reply email (254 characters), and message (3,000 characters). It preserves the draft on failure. The endpoint caps body size, uses a honeypot, and enforces three send attempts per connecting IP per UTC hour plus fifty overall per UTC day. D1 stores expiring rate counters with time-bucketed IP hashes; contact names, email addresses, and messages are emailed, not stored in the database. Quotas are reserved atomically and also apply to failed mail attempts. The checks use fake senders; no automated test delivers real email.
 
 ## Domain cutover
 

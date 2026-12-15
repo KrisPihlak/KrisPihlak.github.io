@@ -1,0 +1,110 @@
+.contact-form fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #c8cdc7;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-submit:focus-visible,
+.contact-reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.contact-privacy {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 23px;
+}
+.contact-error {
+  color: #983d32;
+  font-size: 14px;
+}
+.contact-submit {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 15px;
+  min-height: 44px;
+  border: 1px solid #24292c;
+  border-radius: 4px;
+  padding: 10px 20px;
+  background: #24292c;
+  color: #faf9f6;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.contact-submit:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.contact-form fieldset:disabled {
+  opacity: 0.65;
+}
+.contact-form fieldset:disabled .contact-submit {
+  cursor: wait;
+}
+.contact-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  font-family: inherit;
+  cursor: pointer;
+}
+.contact-success p {
+  margin-bottom: 18px;
+}
+.visually-hidden,
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .contact-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (max-width: 400px) {
+  .site-nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+}

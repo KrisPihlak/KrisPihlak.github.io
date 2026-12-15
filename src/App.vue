@@ -1,75 +1,195 @@
 <script setup lang="ts">
-import snowbonanzaImage from './assets/snowbonanza.jpg'
+import { projects } from "./data/projects";
+import ContactForm from "./components/ContactForm.vue";
+import "./contact.css";
 </script>
 
 <template>
-  <main class="app">
-    <section class="hero">
-      <p class="eyebrow">Software developer · designer · problem solver</p>
-      <h1>Kris Pihlak</h1>
-      <p class="intro">
-        I build thoughtful digital experiences that blend clean design, strong
-        engineering, and practical product thinking.
-      </p>
-      <div class="actions">
-        <a href="#projects" class="button primary">View projects</a>
-        <a href="#contact" class="button secondary">Get in touch</a>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Featured work</p>
-        <h2>Selected projects</h2>
-      </div>
-      <article class="card featured-project">
-        <a
-          href="/projektid/slotid/"
-          class="project-art"
-          aria-label="Explore slot games"
-        >
-          <img
-            :src="snowbonanzaImage"
-            alt="A snowy forest under the northern lights"
-            width="1200"
-            height="675"
-          />
-          <span class="art-title" aria-hidden="true">Slot games</span>
-        </a>
-        <div class="project-copy">
-          <span class="tag">Games &amp; engineering</span>
-          <h3>Slot games</h3>
-          <p>
-            A collection of playable projects exploring game engines,
-            probability, animation, and persistent online systems. Meet the
-            games and the people behind them.
-          </p>
-          <a href="/projektid/slotid/" class="button primary"
-            >Explore the games <span aria-hidden="true">→</span></a
-          >
-        </div>
-      </article>
-    </section>
-
-    <section class="section about">
-      <div class="section-heading">
-        <p class="eyebrow">About</p>
-        <h2>Design-minded developer</h2>
-      </div>
-      <p>
-        I enjoy creating products that feel intuitive, purposeful, and easy to
-        trust. My work sits at the intersection of interface design, front-end
-        development, and product strategy, with a focus on turning complex ideas
-        into clear experiences.
-      </p>
-    </section>
-
-    <section id="contact" class="section contact">
-      <p class="eyebrow">Let’s connect</p>
-      <h2>Find my work on GitHub.</h2>
-      <a href="https://github.com/KrisPihlak" class="button primary"
-        >KrisPihlak on GitHub</a
+  <div class="portfolio">
+    <header class="site-header shell">
+      <a class="wordmark" href="#top" aria-label="Kris Pihlak, back to top"
+        >KP<span class="wordmark-dot">.</span></a
       >
-    </section>
-  </main>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="/projektid/slotid/">Games</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/KrisPihlak"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="intro-section" aria-labelledby="intro-title">
+        <p class="eyebrow">Software · Hardware · Practical problem-solving</p>
+        <h1 id="intro-title">Kris Pihlak<span class="name-dot">.</span></h1>
+        <p class="intro-line">I build, connect, and keep things working.</p>
+        <p class="intro-description">
+          From custom devices and smart-home integrations to websites and
+          existing IT systems. Thoughtful work, with care for the details.
+        </p>
+        <a class="text-link intro-link" href="#projects"
+          >Explore my projects <span aria-hidden="true">↓</span></a
+        >
+      </section>
+
+      <section
+        id="about"
+        class="portfolio-section"
+        aria-labelledby="about-title"
+      >
+        <div class="section-intro">
+          <p class="eyebrow">01 / About</p>
+          <h2 id="about-title">A little about me</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            I’m a hands-on developer who likes understanding how things work,
+            and making them work well.
+          </p>
+          <p>
+            When I take something on, I get into the details. I enjoy figuring
+            out the problem, learning what’s needed, and seeing it through
+            carefully. I put a lot of myself into what I build, whether it’s a
+            small practical fix or a system with several parts to bring
+            together.
+          </p>
+          <p>
+            My experience spans robotics, autonomous systems, microcontroller
+            development, and web applications. I’ve worked with multiple
+            international clients on a variety of projects, bringing together
+            hardware and software to solve practical problems.
+          </p>
+          <p>
+            Away from work, I enjoy sports, hiking, and travelling. I also like
+            tinkering with technology, trying things out, and figuring out how
+            they work.
+          </p>
+          <h3 class="about-services-title">How I can help</h3>
+          <dl class="about-services">
+            <div>
+              <dt>Smart homes &amp; integrations</dt>
+              <dd>
+                Custom features and connected systems, bringing the electronics
+                and software together.
+              </dd>
+            </div>
+            <div>
+              <dt>Websites &amp; web applications</dt>
+              <dd>
+                Company websites and custom browser-based tools built around
+                what you need.
+              </dd>
+            </div>
+            <div>
+              <dt>Existing &amp; legacy systems</dt>
+              <dd>
+                Understanding existing setups, troubleshooting problems, and
+                keeping them running.
+              </dd>
+            </div>
+            <div>
+              <dt>IT support</dt>
+              <dd>
+                Practical technical help for local businesses, from everyday
+                issues to connecting their systems.
+              </dd>
+            </div>
+          </dl>
+          <p class="about-availability">
+            I’m open to smaller projects and IT support by arrangement.
+          </p>
+          <div class="about-links" aria-label="Contact and profiles">
+            <a href="mailto:krispihlak56@gmail.com" class="text-link">
+              krispihlak56@gmail.com <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/kris-pihlak-3096a9249/"
+              class="text-link"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="projects"
+        class="portfolio-section"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-intro">
+          <p class="eyebrow">02 / Projects</p>
+          <h2 id="projects-title">Selected work</h2>
+          <p>
+            A few things I’ve built across hardware, interfaces, and developer
+            tools.
+          </p>
+        </div>
+        <div class="project-list">
+          <article
+            v-for="project in projects"
+            :key="project.name"
+            class="project-entry"
+          >
+            <p class="project-category">{{ project.category }}</p>
+            <h3>{{ project.name }}</h3>
+            <p
+              v-for="paragraph in project.description"
+              :key="paragraph"
+              class="project-description"
+            >
+              {{ paragraph }}
+            </p>
+            <ul
+              class="project-technologies"
+              :aria-label="`${project.name} technologies`"
+            >
+              <li v-for="technology in project.technologies" :key="technology">
+                {{ technology }}
+              </li>
+            </ul>
+            <div v-if="project.links.length" class="project-links">
+              <a
+                v-for="link in project.links"
+                :key="link.url"
+                :href="link.url"
+                class="text-link"
+              >
+                {{ link.label }} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+          <a
+            class="all-projects text-link"
+            href="https://github.com/KrisPihlak?tab=repositories"
+          >
+            More on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        class="portfolio-section"
+        aria-labelledby="contact-title"
+      >
+        <div class="section-intro">
+          <p class="eyebrow">03 / Contact</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Have a question or a project in mind? Send a note.</p>
+        </div>
+        <ContactForm />
+      </section>
+
+      <footer class="site-footer">
+        <span class="footer-name">Kris Pihlak</span>
+        <a href="#top" class="text-link"
+          >Back to top <span aria-hidden="true">↑</span></a
+        >
+      </footer>
+    </main>
+  </div>
 </template>

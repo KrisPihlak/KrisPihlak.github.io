@@ -60,12 +60,41 @@ try {
     '/src/components/SlotGames.vue',
   )
   const { games } = await server.ssrLoadModule('/src/data/games.ts')
+  const { projects } = await server.ssrLoadModule('/src/data/projects.ts')
   const portfolioHtml = await renderToString(createSSRApp(Portfolio))
   const gamesHtml = await renderToString(createSSRApp(SlotGames))
+  assert.ok(
+    portfolioHtml.includes('id="contact-name"'),
+    'Contact name field must render',
+  )
+  assert.ok(
+    portfolioHtml.includes('id="contact-email"'),
+    'Contact reply email field must render',
+  )
+  assert.ok(
+    portfolioHtml.includes('id="contact-message"'),
+    'Contact message field must render',
+  )
   assert.ok(
     portfolioHtml.includes('href="/projektid/slotid/"'),
     'Portfolio must link to the collection',
   )
+  const projectSection = portfolioHtml.match(
+    /<section\b[^>]*id="projects"[^>]*>[^]*?<\/section>/,
+  )?.[0]
+  assert.ok(
+    projectSection?.includes('href="https://snowbonanza.krismas.dev"'),
+    'Snowbonanza must appear in the main project list',
+  )
+  for (const project of projects) {
+    for (const link of project.links) {
+      assert.equal(new URL(link.url, 'https://krismas.dev').protocol, 'https:')
+      assert.ok(
+        portfolioHtml.includes(`href="${link.url}"`),
+        `Missing project link for ${project.name}`,
+      )
+    }
+  }
   assert.ok(
     gamesHtml.includes('href="/"'),
     'Collection must link back to the portfolio',
@@ -93,4 +122,55 @@ try {
   )
 } finally {
   await server.close()
+}
+
+// Test the contact client's HTTP contract without sending any real messages.
+const contactServer = await createServer({
+  server: { middlewareMode: true },
+  appType: 'custom',
+})
+const originalFetch = globalThis.fetch
+try {
+  const { sendInquiry, inquiryEndpoint } = await contactServer.ssrLoadModule(
+    '/src/services/contact.ts',
+  )
+  const inquiry = {
+    name: 'Test visitor',
+    email: 'visitor@example.test',
+    message: 'A project inquiry.',
+    website: '',
+  }
+  const expected = structuredClone(inquiry)
+  for (const [status, response, result] of [
+    [200, { ok: true }, 'sent'],
+    [400, { error: 'invalid' }, 'invalid'],
+    [429, { error: 'limited' }, 'limited'],
+    [503, { error: 'unavailable' }, 'unavailable'],
+    [200, { unexpected: true }, 'unavailable'],
+  ]) {
+    globalThis.fetch = async (url, options) => {
+      assert.equal(url, inquiryEndpoint)
+      assert.equal(options.method, 'POST')
+      assert.equal(options.credentials, 'omit')
+      assert.equal(options.mode, 'cors')
+      assert.deepEqual(JSON.parse(options.body), inquiry)
+      return Response.json(response, { status })
+    }
+    assert.equal(await sendInquiry(inquiry), result)
+    assert.deepEqual(
+      inquiry,
+      expected,
+      'A failed send must not modify the draft',
+    )
+  }
+  globalThis.fetch = async () => {
+    throw new Error('network unavailable')
+  }
+  assert.equal(await sendInquiry(inquiry), 'unavailable')
+  console.log(
+    'Contact fields and send/failure handling verified without delivering email.',
+  )
+} finally {
+  globalThis.fetch = originalFetch
+  await contactServer.close()
 }
