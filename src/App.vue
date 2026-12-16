@@ -136,7 +136,10 @@ import "./contact.css";
           >
             <p class="project-category">
               {{ project.category }} ·
-              <time :datetime="String(project.year)">{{ project.year }}</time>
+              <time :datetime="String(project.year)">{{ project.year }}</time><template
+                v-if="project.endYear"
+                >–<time :datetime="String(project.endYear)">{{ project.endYear }}</time></template
+              >
             </p>
             <h3>{{ project.name }}</h3>
             <p

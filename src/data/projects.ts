@@ -2,6 +2,7 @@ export interface Project {
   name: string
   category: string
   year: number
+  endYear?: number
   description: string[]
   technologies: string[]
   links: { label: string; url: string }[]
@@ -32,6 +33,20 @@ export const projects: Project[] = [
     technologies: ['Vue 3', 'TypeScript', 'Vite'],
     links: [
       { label: 'Source', url: 'https://github.com/KrisPihlak/artinvest' },
+    ],
+  },
+  {
+    name: 'Connect Four',
+    category: 'Game development · Console & web',
+    year: 2025,
+    endYear: 2026,
+    description: [
+      'A C# Connect Four game with console and ASP.NET Core Razor Pages interfaces sharing the same game engine. It supports human and AI players, configurable board sizes and winning lengths, and a cylindrical board variant where columns wrap around.',
+      'The solution separates game rules, domain models, storage, and presentation into individual projects. Games and configurations can be saved using JSON files or SQLite through Entity Framework Core. The AI checks for immediate wins and blocks an opponent’s winning move before choosing another legal move.',
+    ],
+    technologies: ['C#', '.NET', 'ASP.NET Core', 'Razor Pages', 'Entity Framework Core', 'SQLite'],
+    links: [
+      { label: 'Source', url: 'https://github.com/KrisPihlak/connect-four' },
     ],
   },
   {

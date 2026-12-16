@@ -8,7 +8,7 @@ The homepage presents a general personal portfolio: embedded development, web ap
 
 Keep employer-specific work, role titles, dates, and achievements out of the public copy until their publication details have been confirmed. Each project has a short description split into paragraphs covering its purpose and the implementation work. Snowbonanza appears alongside the other projects with the same text-only presentation, and links to the existing game collection. The homepage does not load the game artwork or game-specific stylesheet.
 
-Each project shows the year it was worked on beside its category. The Python projects use 2022 and the API/UI test automation uses 2023, as confirmed by the author rather than their incomplete Git histories.
+Each project shows the year it was worked on beside its category, with an optional `endYear` for work spanning multiple years. The Python projects use 2022 and the API/UI test automation uses 2023, as confirmed by the author rather than their incomplete Git histories. Connect Four shows 2025–2026 based on its repository history and covers the shared C# engine, console and Razor Pages interfaces, AI opponent, and JSON/SQLite storage.
 
 ```sh
 npm ci
