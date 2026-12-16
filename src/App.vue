@@ -134,7 +134,10 @@ import "./contact.css";
             :key="project.name"
             class="project-entry"
           >
-            <p class="project-category">{{ project.category }}</p>
+            <p class="project-category">
+              {{ project.category }} ·
+              <time :datetime="String(project.year)">{{ project.year }}</time>
+            </p>
             <h3>{{ project.name }}</h3>
             <p
               v-for="paragraph in project.description"
