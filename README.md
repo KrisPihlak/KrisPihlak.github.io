@@ -2,6 +2,8 @@
 
 Vue 3, TypeScript, and Vite, published to GitHub Pages whenever `main` is pushed.
 
+The workflow builds, checks, and uploads the site before a separate deployment job starts. Each build attempt uses a unique artifact name, passed to deployment as a job output. To retry a failed deployment, use **Re-run failed jobs** so the successful build and its artifact are reused; rerunning all jobs produces a new artifact name.
+
 ## Portfolio content
 
 The homepage presents a general personal portfolio: embedded development, web applications, Python tools, and automated testing. Project entries are maintained in `src/data/projects.ts`. Public descriptions are based on the linked project repositories. Motionlight is an ESP32 motion-controlled LED controller with separate C++ firmware and a Vue 3/TypeScript dashboard. The ESP32 serves the dashboard from LittleFS and exposes its local HTTP API; the entry links to the public source repository.
