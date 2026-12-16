@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { projects } from "./data/projects";
+import { experience, education } from "./data/background";
 import ContactForm from "./components/ContactForm.vue";
 import "./contact.css";
+
+const backgroundGroups = [
+  { title: "Experience", entries: experience },
+  { title: "Education", entries: education },
+];
 </script>
 
 <template>
@@ -12,6 +18,7 @@ import "./contact.css";
       >
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="/projektid/slotid/">Games</a>
         <a href="#contact">Contact</a>
@@ -116,12 +123,47 @@ import "./contact.css";
       </section>
 
       <section
+        id="experience"
+        class="portfolio-section"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-intro">
+          <p class="eyebrow">02 / Background</p>
+          <h2 id="experience-title">Experience &amp; education</h2>
+          <p>The work and studies behind what I build.</p>
+        </div>
+        <div>
+          <div
+            v-for="group in backgroundGroups"
+            :key="group.title"
+            class="background-group"
+          >
+            <h3>{{ group.title }}</h3>
+            <article
+              v-for="entry in group.entries"
+              :key="entry.organisation"
+              class="background-entry"
+            >
+              <h4>{{ entry.title }}</h4>
+              <p class="background-meta">
+                {{ entry.organisation }} ·
+                <span class="background-period">{{ entry.period }}</span>
+              </p>
+              <p v-if="entry.description" class="background-description">
+                {{ entry.description }}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="projects"
         class="portfolio-section"
         aria-labelledby="projects-title"
       >
         <div class="section-intro">
-          <p class="eyebrow">02 / Projects</p>
+          <p class="eyebrow">03 / Projects</p>
           <h2 id="projects-title">Selected work</h2>
           <p>
             A few things I’ve built across hardware, interfaces, and developer
@@ -183,7 +225,7 @@ import "./contact.css";
         aria-labelledby="contact-title"
       >
         <div class="section-intro">
-          <p class="eyebrow">03 / Contact</p>
+          <p class="eyebrow">04 / Contact</p>
           <h2 id="contact-title">Get in touch</h2>
           <p>Have a question or a project in mind? Send a note.</p>
         </div>

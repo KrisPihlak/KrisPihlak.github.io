@@ -8,7 +8,9 @@ The workflow builds, checks, and uploads the site before a separate deployment j
 
 The homepage presents a general personal portfolio: embedded development, web applications, Python tools, and automated testing. Project entries are maintained in `src/data/projects.ts`. Public descriptions are based on the linked project repositories. Motionlight is an ESP32 motion-controlled LED controller with separate C++ firmware and a Vue 3/TypeScript dashboard. The ESP32 serves the dashboard from LittleFS and exposes its local HTTP API; the entry links to the public source repository.
 
-Keep employer-specific work, role titles, dates, and achievements out of the public copy until their publication details have been confirmed. Each project has a short description split into paragraphs covering its purpose and the implementation work. Snowbonanza appears alongside the other projects with the same text-only presentation, and links to the existing game collection. The homepage does not load the game artwork or game-specific stylesheet.
+Experience and education entries are maintained in `src/data/background.ts`, based on the LinkedIn profile PDF supplied by the author. The Rollo Robotics description was separately reviewed and approved by the author. Keep the summaries concise and use only confirmed roles, dates, qualifications, and responsibilities. The source PDF is not published with the site.
+
+Each project has a short description split into paragraphs covering its purpose and the implementation work. Snowbonanza appears alongside the other projects with the same text-only presentation, and links to the existing game collection. The homepage does not load the game artwork or game-specific stylesheet.
 
 Each project shows the year it was worked on beside its category, with an optional `endYear` for work spanning multiple years. The Python projects use 2022 and the API/UI test automation uses 2024, as confirmed by the author rather than their incomplete Git histories. Connect Four shows 2025–2026 based on its repository history and covers the shared C# engine, console and Razor Pages interfaces, AI opponent, and JSON/SQLite storage.
 
