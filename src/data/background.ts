@@ -40,7 +40,7 @@ export const education: BackgroundEntry[] = [
   {
     title: 'Information Technology',
     organisation: 'TalTech – Tallinn University of Technology',
-    period: '2022–2025',
+    period: '2022–2026',
     description: 'Bachelor’s degree.',
   },
   {
