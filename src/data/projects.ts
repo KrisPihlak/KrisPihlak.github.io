@@ -68,7 +68,7 @@ export const projects: Project[] = [
   {
     name: 'API & UI test automation',
     category: 'Software testing · Demo applications',
-    year: 2023,
+    year: 2024,
     description: [
       'Two Java automation projects covering different layers of an application. The API suite tests authentication, booking CRUD operations, HTTP status codes, and response data against Restful Booker using REST Assured and JUnit.',
       'The browser suite uses Selenide to exercise Swag Labs flows from login and product selection through the shopping cart and checkout. API communication, test data, and test logic are separated in the API project, while the UI project uses the Page Object Model to keep page interactions separate from the tests.',
